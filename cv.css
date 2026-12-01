@@ -145,6 +145,43 @@
   border-bottom: 1px solid var(--cyan);
 }
 
+.cv-contact-line a{ transition: color 0.2s ease; }
+.cv-contact-line a:hover{ color: var(--cyan); }
+
+.cv-lang-list{
+  display: flex;
+  flex-direction: column;
+  max-width: 420px;
+}
+.cv-lang-list li{
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.95rem;
+}
+.cv-lang-list li:last-child{ border-bottom: 0; }
+.cv-lang-level{
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+}
+
+/* the CV page has only two nav links, so keep them inline on small screens */
+@media (max-width: 780px){
+  .cv-page .nav-links{
+    display: flex;
+    position: static;
+    flex-direction: row;
+    gap: 1.25rem;
+    background: none;
+    border: 0;
+    min-width: 0;
+  }
+  .cv-page .nav-links a{ padding: 0; }
+}
+
 /* Print styles: strip the dark theme for a clean, ink-friendly PDF */
 @media print{
   .grid-overlay, .site-header, .site-footer{ display: none; }
@@ -152,7 +189,8 @@
   .cv-sheet{ max-width: 100%; padding: 0; }
   .section-label{ color: #b5651d; }
   .cv-role, .cv-entry-org{ color: #333; }
-  .cv-profile, .cv-skill-line, .cv-project-list li, .cv-entry-date, .cv-contact-line{ color: #444; }
+  .cv-profile, .cv-skill-line, .cv-project-list li, .cv-entry-date, .cv-contact-line, .cv-lang-level{ color: #444; }
+  .cv-lang-list li{ border-color: #ddd; }
   .cv-block{ border-color: #ddd; break-inside: avoid; }
   .cv-entry-points li::before{ border-color: #b5651d; }
 }
