@@ -21,7 +21,9 @@ if (navToggle && navList){
   });
 }
 
-const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+// only real in-page anchors (skips href="#" buttons like the CV print link)
+const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'))
+  .filter(link => link.getAttribute('href').length > 1);
 const sections = Array.from(navLinks)
   .map(link => document.querySelector(link.getAttribute('href')))
   .filter(Boolean);
